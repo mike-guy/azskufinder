@@ -32,14 +32,14 @@ repos:
       - id: gitleaks
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.251.0
+    rev: 44.264.1
     hooks:
       - id: renovate-config-validator
         # Fail on deprecated options too, not just invalid ones.
         args: [--strict]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
+    rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
