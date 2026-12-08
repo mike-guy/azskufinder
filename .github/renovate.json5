@@ -86,6 +86,13 @@
       groupName: 'GitHub Actions',
     },
     {
+      description: 'Hook revisions are pinned to a commit, with the tag in a frozen comment, as pre-commit autoupdate --freeze writes them',
+      matchManagers: [
+        'pre-commit',
+      ],
+      pinDigests: true,
+    },
+    {
       matchManagers: [
         'pre-commit',
       ],

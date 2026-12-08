@@ -6,7 +6,7 @@ default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
     hooks:
       # Golden files hold exact expected output, so they're never rewritten.
       - id: trailing-whitespace
@@ -27,19 +27,19 @@ repos:
       - id: detect-private-key
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
     hooks:
       - id: gitleaks
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.251.0
+    rev: 07f0d02ea1d32edfbe4cbde9de9e9aa0a90ca711 # frozen: 44.251.0
     hooks:
       - id: renovate-config-validator
         # Fail on deprecated options too, not just invalid ones.
         args: [--strict]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
+    rev: 91ab4bf57e58b32adf1a122681f6ebe164d081c8 # frozen: v4.4.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
