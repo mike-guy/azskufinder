@@ -12,6 +12,7 @@ LDFLAGS := -s -w -X main.version=$(VERSION)
 
 # Pure-Go, statically linked binaries, which also makes cross-compiling trivial.
 export CGO_ENABLED := 0
+export GOFLAGS := -mod=readonly
 
 # Development tools run at the versions pinned in mise.toml, whether or not
 # your shell has mise activated.
@@ -36,10 +37,10 @@ version: ## Print the version a build would report
 	@echo $(VERSION)
 
 .PHONY: tools
-tools: ## Install the development tools pinned in mise.toml
+tools: ## Install the development tools pinned in mise.toml, as locked in mise.lock
 	@command -v mise >/dev/null 2>&1 || { \
 		echo "mise is needed: brew install mise (or see https://mise.jdx.dev/getting-started.html)"; exit 1; }
-	mise install
+	mise install --locked
 
 .PHONY: hooks
 hooks: ## Install the git hooks
@@ -102,6 +103,11 @@ tidy: ## Tidy go.mod and go.sum
 .PHONY: tidy-check
 tidy-check: ## Fail if go.mod or go.sum is not tidy
 	go mod tidy -diff
+
+.PHONY: mod-verify
+mod-verify: ## Fail if a downloaded module differs from its go.sum hash
+	go mod download
+	go mod verify
 
 .PHONY: test
 test: ## Run every test with the race detector, in random order
@@ -194,7 +200,7 @@ snapshot: ## Build every release artifact into dist/ without publishing
 ##@ All
 
 .PHONY: check
-check: fmt-check tidy-check build-check lint test vuln secrets actions-lint ## Run every check (do this before pushing)
+check: fmt-check tidy-check mod-verify build-check lint test vuln secrets actions-lint ## Run every check (do this before pushing)
 
 .PHONY: clean
 clean: ## Remove build output

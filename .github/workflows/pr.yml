@@ -9,6 +9,7 @@ permissions: {}
 env:
   # renovate: datasource=github-releases depName=jdx/mise
   MISE_VERSION: 2026.12.3
+  MISE_LOCKED: "1"
 
 concurrency:
   group: pr-${{ github.event.pull_request.number }}
@@ -32,8 +33,8 @@ jobs:
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: ${{ env.MISE_VERSION }}
-      - name: Check Formatting, Tidiness And Lint
-        run: make fmt-check tidy-check lint
+      - name: Check Formatting, Tidiness, Modules And Lint
+        run: make fmt-check tidy-check mod-verify lint
 
   test:
     name: test ${{ matrix.os }}
