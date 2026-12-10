@@ -9,6 +9,7 @@ permissions: {}
 env:
   # renovate: datasource=github-releases depName=jdx/mise
   MISE_VERSION: 2026.12.3
+  MISE_LOCKED: "1"
 
 concurrency:
   group: pr-${{ github.event.pull_request.number }}

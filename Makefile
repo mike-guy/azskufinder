@@ -37,10 +37,10 @@ version: ## Print the version a build would report
 	@echo $(VERSION)
 
 .PHONY: tools
-tools: ## Install the development tools pinned in mise.toml
+tools: ## Install the development tools pinned in mise.toml, as locked in mise.lock
 	@command -v mise >/dev/null 2>&1 || { \
 		echo "mise is needed: brew install mise (or see https://mise.jdx.dev/getting-started.html)"; exit 1; }
-	mise install
+	mise install --locked
 
 .PHONY: hooks
 hooks: ## Install the git hooks
