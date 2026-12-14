@@ -12,7 +12,7 @@ permissions: {}
 
 env:
   # renovate: datasource=github-releases depName=jdx/mise
-  MISE_VERSION: 2026.12.3
+  MISE_VERSION: 2026.12.5
   MISE_LOCKED: "1"
 
 concurrency:
