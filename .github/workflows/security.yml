@@ -35,7 +35,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Setup Mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ env.MISE_VERSION }}
       - name: Scan For Secrets
@@ -55,7 +55,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Setup Mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ env.MISE_VERSION }}
       - name: Check For Vulnerabilities
@@ -76,7 +76,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Setup Mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ env.MISE_VERSION }}
       # Trivy's vulnerability database, refreshed daily.
@@ -93,7 +93,7 @@ jobs:
       - name: Generate Trivy Report
         run: mise exec -- trivy fs --format sarif --output trivy.sarif --exit-code 0 .
       - name: Upload Results To Code Scanning
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always()
         with:
           sarif_file: trivy.sarif
@@ -117,12 +117,12 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Initialise CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: go
           build-mode: autobuild
           queries: security-and-quality
       - name: Analyse With CodeQL
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: codeql
